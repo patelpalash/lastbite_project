@@ -14,7 +14,7 @@ export interface AppConfig {
 }
 
 function required(name: string): string {
-  const value = process.env[name]?.trim();
+  const value = process.env[name]?.trim().replace(/^(['"])(.*)\1$/, "$2").trim();
   if (!value) throw new Error(`Set ${name} to the value from your Firebase Web App configuration.`);
   return value;
 }

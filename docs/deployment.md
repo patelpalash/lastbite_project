@@ -4,6 +4,8 @@
 
 Use the Google Cloud project ID that backs your Firebase project. In Firebase, register a **Web App**, enable **Email/Password** authentication, and create the **default Firestore database** in Native mode. Review the Firestore client access rules before enabling public use. LastBite reads and writes Firestore through its API. The sample `firestore.rules` denies client access and can be adapted if the project already hosts other applications.
 
+If Firebase returns `CONFIGURATION_NOT_FOUND`, open **Firebase Console → Build → Authentication** for the selected project, choose **Get started**, and enable **Email/Password** under **Sign-in method**. Verify that the Web App settings come from that same project.
+
 Populate `.env` from `.env.example` with the public Firebase Web App values. Use Google Application Default Credentials with access to the project. Local developers can use Google Cloud CLI ADC. Cloud Run uses its runtime service account. Keep private credentials in your local credential store or cloud identity configuration.
 
 ```bash
