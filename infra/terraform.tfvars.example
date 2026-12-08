@@ -1,0 +1,14 @@
+project_id = "your-firebase-project-id"
+region     = "europe-west3"
+
+# For an existing Firebase project, leave these false unless intentionally importing or creating resources.
+manage_firestore         = false
+manage_identity_platform = false
+
+deploy_services = false
+# Set after configuring Firebase and pushing both container images.
+# api_image                = "europe-west3-docker.pkg.dev/PROJECT/lastbite/api:initial"
+# web_image                = "europe-west3-docker.pkg.dev/PROJECT/lastbite/web:initial"
+# firebase_web_api_key     = "public Firebase Web App API key"
+# firebase_web_auth_domain = "PROJECT.firebaseapp.com"
+# firebase_web_app_id      = "Firebase Web App ID"

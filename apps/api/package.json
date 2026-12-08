@@ -1,0 +1,25 @@
+{
+  "name": "@lastbite/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/server.js",
+    "seed:demo": "tsx src/seed.ts",
+    "grant-role": "tsx src/grant-role.ts",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@lastbite/contracts": "0.1.0",
+    "express": "5.3.0",
+    "firebase-admin": "14.6.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.10.1",
+    "tsx": "4.23.15"
+  }
+}
