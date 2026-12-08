@@ -5,7 +5,7 @@ import { connectAuthEmulator, getAuth, onIdTokenChanged } from "firebase/auth";
 import type { Auth, User } from "firebase/auth";
 import { roleFromClaim } from "@lastbite/contracts";
 import type { ClientConfig, Role } from "@lastbite/contracts";
-import { api } from "./api";
+import { api, ApiError } from "./api";
 
 interface Session {
   auth: Auth | null;
@@ -19,13 +19,22 @@ interface Session {
 const initial: Session = { auth: null, user: null, role: "consumer", demo: false, loading: true, error: "" };
 const AuthContext = createContext<Session>(initial);
 
+async function loadClientConfig(signal: AbortSignal) {
+  try {
+    return await api<ClientConfig>("/config", { signal });
+  } catch (error) {
+    if (signal.aborted || !(error instanceof ApiError) || ![502, 503, 504].includes(error.status)) throw error;
+    return api<ClientConfig>("/config", { signal });
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState(initial);
   useEffect(() => {
     const controller = new AbortController();
     let unsubscribe: (() => void) | undefined;
     let version = 0;
-    api<ClientConfig>("/config", { signal: controller.signal }).then((config) => {
+    loadClientConfig(controller.signal).then((config) => {
       if (controller.signal.aborted) return;
       const auth = getAuth(initializeApp(config.firebase));
       if (config.authEmulatorUrl && !auth.emulatorConfig) {

@@ -93,6 +93,7 @@ test("email registration creates a consumer that cannot open management pages", 
   await page.getByLabel("Password", { exact: true }).fill("review-consumer-password");
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page).toHaveURL(/\/food$/);
+  await page.route("**/api/config", (route) => route.fulfill({ status: 502 }), { times: 1 });
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/food$/);
   await page.goto("/provider");
